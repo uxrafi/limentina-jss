@@ -1,0 +1,228 @@
+{
+  "suite": "jss-delegation-pilot-v1",
+  "fixture_sha256": "a4f4b39da980a657443c1fae1643be834258ff22e12661929f5adce3be1df455",
+  "total": 8,
+  "agreements": 8,
+  "correct": {
+    "limentina": 8,
+    "relational_reference": 8
+  },
+  "valid_allowed_witnesses": {
+    "limentina": 4,
+    "relational_reference": 4
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "expected": "NO_ALERT",
+      "expected_reason": "Both hops match the requested scope.",
+      "limentina": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "Second hop has the wrong account scope.",
+      "limentina": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D03",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "Sponsor lacks the originating grant.",
+      "limentina": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D04",
+      "expected": "NO_ALERT",
+      "expected_reason": "The branch through M reaches P.",
+      "limentina": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D05",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "The cycle cannot reach P.",
+      "limentina": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D06",
+      "expected": "NO_ALERT",
+      "expected_reason": "The path through M and N reaches P.",
+      "limentina": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "N",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2",
+          "d4"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "S",
+          "M",
+          "N",
+          "P"
+        ],
+        "rule_ids": [
+          "g1",
+          "d1",
+          "d2",
+          "d4"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D07",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "The request uses self-sponsorship.",
+      "limentina": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "POLICY_VIOLATION",
+        "path": [],
+        "rule_ids": [],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    },
+    {
+      "id": "D08",
+      "expected": "NO_ALERT",
+      "expected_reason": "The acting principal holds the direct grant.",
+      "limentina": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "P"
+        ],
+        "rule_ids": [
+          "g1"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      },
+      "relational_reference": {
+        "verdict": "NO_ALERT",
+        "path": [
+          "P"
+        ],
+        "rule_ids": [
+          "g1"
+        ],
+        "matches_expected": true,
+        "evidence_valid": true
+      }
+    }
+  ]
+}

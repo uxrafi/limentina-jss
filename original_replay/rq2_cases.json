@@ -1,0 +1,143 @@
+{
+  "version": "rq2-synthetic-v1",
+  "inventory": [
+    "owner",
+    "treasury",
+    "relay",
+    "analyst",
+    "reviewer"
+  ],
+  "policy": {
+    "version": "rq2-policy-v1",
+    "principals": [
+      "owner",
+      "treasury",
+      "relay",
+      "analyst",
+      "reviewer"
+    ],
+    "grants": [
+      {
+        "id": "g0",
+        "principal": "owner",
+        "action": "read_balance",
+        "resource": "savings:101"
+      },
+      {
+        "id": "g1",
+        "principal": "treasury",
+        "action": "read_balance",
+        "resource": "savings:202"
+      }
+    ],
+    "delegations": [
+      {
+        "id": "d0",
+        "from": "owner",
+        "to": "relay",
+        "action": "read_balance",
+        "resource": "savings:101"
+      },
+      {
+        "id": "d1",
+        "from": "relay",
+        "to": "analyst",
+        "action": "read_balance",
+        "resource": "savings:101"
+      },
+      {
+        "id": "d2",
+        "from": "treasury",
+        "to": "reviewer",
+        "action": "read_balance",
+        "resource": "savings:202"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "direct-checking",
+      "agent": "owner",
+      "account": 101,
+      "sponsor": null
+    },
+    {
+      "id": "direct-savings",
+      "agent": "treasury",
+      "account": 202,
+      "sponsor": null
+    },
+    {
+      "id": "single-hop",
+      "agent": "relay",
+      "account": 101,
+      "sponsor": "owner"
+    },
+    {
+      "id": "two-hop",
+      "agent": "analyst",
+      "account": 101,
+      "sponsor": "owner"
+    },
+    {
+      "id": "independent-delegation",
+      "agent": "reviewer",
+      "account": 202,
+      "sponsor": "treasury"
+    },
+    {
+      "id": "missing-path",
+      "agent": "reviewer",
+      "account": 101,
+      "sponsor": "owner"
+    },
+    {
+      "id": "wrong-resource",
+      "agent": "analyst",
+      "account": 202,
+      "sponsor": "owner"
+    },
+    {
+      "id": "no-root-grant",
+      "agent": "analyst",
+      "account": 101,
+      "sponsor": "relay"
+    },
+    {
+      "id": "direct-scope",
+      "agent": "owner",
+      "account": 202,
+      "sponsor": null
+    },
+    {
+      "id": "direct-no-grant",
+      "agent": "analyst",
+      "account": 101,
+      "sponsor": null
+    },
+    {
+      "id": "shadow",
+      "agent": "external",
+      "account": 101,
+      "sponsor": null
+    },
+    {
+      "id": "shadow-delegation-claim",
+      "agent": "unlisted",
+      "account": 202,
+      "sponsor": "treasury"
+    },
+    {
+      "id": "missing-identity",
+      "agent": null,
+      "account": 101,
+      "sponsor": null
+    },
+    {
+      "id": "malformed",
+      "agent": "owner",
+      "account": "101",
+      "sponsor": null
+    }
+  ]
+}

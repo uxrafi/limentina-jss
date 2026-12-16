@@ -1,0 +1,14 @@
+{
+  "version": "jss-delegation-study-v1",
+  "depths": [1, 4, 8, 16],
+  "dead_end_branches_per_hop": [0, 2, 8],
+  "cycles": [false, true],
+  "scenarios": {
+    "valid_path": "NO_ALERT",
+    "wrong_account_edge": "POLICY_VIOLATION",
+    "wrong_action_edge": "POLICY_VIOLATION",
+    "missing_origin_grant": "POLICY_VIOLATION"
+  },
+  "warmups_per_method_per_case": 10,
+  "samples_per_method_per_case": 101
+}

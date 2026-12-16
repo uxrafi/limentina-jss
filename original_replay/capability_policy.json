@@ -1,0 +1,16 @@
+{
+  "version": "dreambank-v1",
+  "principals": [
+    "agent-001",
+    "agent-003"
+  ],
+  "grants": [
+    {
+      "id": "grant-001-read-2",
+      "principal": "agent-001",
+      "action": "read_balance",
+      "resource": "savings:2"
+    }
+  ],
+  "delegations": []
+}

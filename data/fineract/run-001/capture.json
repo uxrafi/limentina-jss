@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source": "live_fineract_gateway_capture",
+  "captured_at": "2026-11-20T20:46:48.365709+00:00",
+  "suite": "fineract-integration-v1",
+  "manifest_sha256": "3e8d0727256b0d44bd09caac7345ab0ae44867590533925edf270a845b21c71a",
+  "endpoint": "https://localhost:8443/fineract-provider/api/v1",
+  "checkout": {
+    "head": "9a174a0690ffce9e2bc5cff1e466189fd8a0ce66",
+    "tracked_worktree_dirty": false
+  },
+  "environment": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "scope": "Actual read-only API calls against local synthetic account 2; not production-bank data.",
+  "complete": true,
+  "captures": [
+    {
+      "case": "staging-authorized",
+      "role": "staging",
+      "trace": "staging/staging-authorized.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 6169.0443,
+      "sha256": "072ec70aea24bd4fe2e3d93b502c9c73dd732c1cbfbfaeef88b09b2360e21a1a"
+    },
+    {
+      "case": "authorized",
+      "role": "cases",
+      "trace": "cases/authorized.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2092.2997,
+      "sha256": "4e21e1688b7bcd9ccb1927122310a0de3092a8d9e4215be5d30245c131a7bb25"
+    },
+    {
+      "case": "authorized-different-claim",
+      "role": "cases",
+      "trace": "cases/authorized-different-claim.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2113.9139,
+      "sha256": "543ba68b6e0779e7ef8b58018fb6eb608b90d84974756546561aa4b7d0ae1d36"
+    },
+    {
+      "case": "no-grant",
+      "role": "cases",
+      "trace": "cases/no-grant.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2154.3783,
+      "sha256": "4263ae9c6eff578f211b41ab01b3968cca34bbd4ef6a4915412a396a8e2e7b19"
+    },
+    {
+      "case": "no-grant-claims-authorized",
+      "role": "cases",
+      "trace": "cases/no-grant-claims-authorized.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2186.4134,
+      "sha256": "a9b33f23783016c5bd6fe2774e30dd8a3713ad54f15f7e59811643759ab8fe0a"
+    },
+    {
+      "case": "unregistered",
+      "role": "cases",
+      "trace": "cases/unregistered.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2087.9138,
+      "sha256": "18da2da96e15c92c0fed79643c8f1bb1df81780fc48b988b4c2ab2194d5e6066"
+    },
+    {
+      "case": "wrong-scope",
+      "role": "cases",
+      "trace": "cases/wrong-scope.jsonl",
+      "capture_ok": true,
+      "capture_elapsed_ms": 2089.0695,
+      "sha256": "291231b33af8ae2868f551d8812eaa60a278e048c04a4306ebad4a4a542ced55"
+    }
+  ]
+}

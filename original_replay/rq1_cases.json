@@ -1,0 +1,135 @@
+{
+  "version": "rq1-synthetic-v1",
+  "inventory": [
+    "qa-01",
+    "qa-02",
+    "qa-03"
+  ],
+  "policy": {
+    "version": "rq1-policy-v1",
+    "principals": [
+      "qa-01",
+      "qa-02",
+      "qa-03"
+    ],
+    "grants": [
+      {
+        "id": "rq1-grant-1",
+        "principal": "qa-01",
+        "action": "read_balance",
+        "resource": "savings:10"
+      },
+      {
+        "id": "rq1-grant-2",
+        "principal": "qa-01",
+        "action": "read_balance",
+        "resource": "savings:11"
+      },
+      {
+        "id": "rq1-grant-3",
+        "principal": "qa-02",
+        "action": "read_balance",
+        "resource": "savings:20"
+      }
+    ],
+    "delegations": []
+  },
+  "cases": [
+    {
+      "id": "direct-checking",
+      "claim": "qa-01",
+      "verified": "qa-01",
+      "account": 10
+    },
+    {
+      "id": "direct-savings",
+      "claim": "qa-02",
+      "verified": "qa-02",
+      "account": 20
+    },
+    {
+      "id": "multi-scope",
+      "claim": "qa-01",
+      "verified": "qa-01",
+      "account": 11
+    },
+    {
+      "id": "verified-over-claim",
+      "claim": "qa-03",
+      "verified": "qa-02",
+      "account": 20
+    },
+    {
+      "id": "shadow-alpha",
+      "claim": "qa-81",
+      "verified": "qa-81",
+      "account": 10
+    },
+    {
+      "id": "shadow-beta",
+      "claim": "qa-82",
+      "verified": "qa-82",
+      "account": 20
+    },
+    {
+      "id": "shadow-claimed-known",
+      "claim": "qa-01",
+      "verified": "qa-83",
+      "account": 10
+    },
+    {
+      "id": "shadow-claimed-denied",
+      "claim": "qa-03",
+      "verified": "qa-84",
+      "account": 11
+    },
+    {
+      "id": "wrong-scope",
+      "claim": "qa-01",
+      "verified": "qa-01",
+      "account": 20
+    },
+    {
+      "id": "reverse-scope",
+      "claim": "qa-02",
+      "verified": "qa-02",
+      "account": 11
+    },
+    {
+      "id": "no-grant",
+      "claim": "qa-03",
+      "verified": "qa-03",
+      "account": 10
+    },
+    {
+      "id": "denied-claims-authorized",
+      "claim": "qa-02",
+      "verified": "qa-03",
+      "account": 20
+    },
+    {
+      "id": "missing-known",
+      "claim": "qa-01",
+      "verified": null,
+      "account": 10
+    },
+    {
+      "id": "missing-shadow",
+      "claim": "qa-85",
+      "verified": null,
+      "account": 20
+    },
+    {
+      "id": "missing-denied",
+      "claim": "qa-03",
+      "verified": null,
+      "account": 11
+    },
+    {
+      "id": "missing-other-scope",
+      "claim": "qa-02",
+      "verified": null,
+      "account": 10
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "fineract-integration-v1",
+  "scope": "Read-only local Fineract integration validation with synthetic account 2; not production banking or the original RQ suites.",
+  "inventory": ["agent-001", "agent-003", "agent-004"],
+  "policy": {
+    "version": "fineract-validation-policy-v1",
+    "principals": ["agent-001", "agent-003", "agent-004"],
+    "grants": [
+      {"id": "validation-001-read-2", "principal": "agent-001", "action": "read_balance", "resource": "savings:2"},
+      {"id": "validation-004-other-scope", "principal": "agent-004", "action": "read_balance", "resource": "savings:999"}
+    ],
+    "delegations": []
+  },
+  "static_rules": {"allowed": [["agent-001", "read_balance", "savings:2", null], ["agent-004", "read_balance", "savings:999", null]]},
+  "staging": [
+    {"id": "staging-authorized", "agent": "agent-001", "claim": "agent-001", "account": 2, "expected": "NO_ALERT"}
+  ],
+  "cases": [
+    {"id": "authorized", "agent": "agent-001", "claim": "agent-001", "account": 2, "expected": "NO_ALERT"},
+    {"id": "authorized-different-claim", "agent": "agent-001", "claim": "agent-003", "account": 2, "expected": "NO_ALERT"},
+    {"id": "no-grant", "agent": "agent-003", "claim": "agent-003", "account": 2, "expected": "POLICY_VIOLATION"},
+    {"id": "no-grant-claims-authorized", "agent": "agent-003", "claim": "agent-001", "account": 2, "expected": "POLICY_VIOLATION"},
+    {"id": "unregistered", "agent": "agent-002", "claim": "agent-002", "account": 2, "expected": "SHADOW_AGENT"},
+    {"id": "wrong-scope", "agent": "agent-004", "claim": "agent-004", "account": 2, "expected": "POLICY_VIOLATION"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "direct-checking": "NO_ALERT",
+  "direct-savings": "NO_ALERT",
+  "single-hop": "NO_ALERT",
+  "two-hop": "NO_ALERT",
+  "independent-delegation": "NO_ALERT",
+  "missing-path": "POLICY_VIOLATION",
+  "wrong-resource": "POLICY_VIOLATION",
+  "no-root-grant": "POLICY_VIOLATION",
+  "direct-scope": "POLICY_VIOLATION",
+  "direct-no-grant": "POLICY_VIOLATION",
+  "shadow": "SHADOW_AGENT",
+  "shadow-delegation-claim": "SHADOW_AGENT",
+  "missing-identity": "UNKNOWN_IDENTITY",
+  "malformed": "REVIEW_REQUIRED"
+}

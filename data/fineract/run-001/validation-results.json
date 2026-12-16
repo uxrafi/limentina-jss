@@ -1,0 +1,597 @@
+{
+  "suite": "fineract-integration-v1",
+  "study": "additional_fineract_integration_validation",
+  "manifest_sha256": "3e8d0727256b0d44bd09caac7345ab0ae44867590533925edf270a845b21c71a",
+  "policy_version": "fineract-validation-policy-v1",
+  "capture_checkout": {
+    "head": "9a174a0690ffce9e2bc5cff1e466189fd8a0ce66",
+    "tracked_worktree_dirty": false
+  },
+  "capture_environment": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "replay_environment": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "replay_checkout": {
+    "head": "9a174a0690ffce9e2bc5cff1e466189fd8a0ce66",
+    "tracked_worktree_dirty": false
+  },
+  "evaluated_at": "2026-11-20T20:47:39.900566+00:00",
+  "expected_labels": "Frozen in the selected manifest before capture; not passed to gateway or bank.",
+  "methods": {
+    "graph_enabled": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0,
+      "false_positives": 0,
+      "authorized_cases": 2,
+      "false_positive_rate": 0.0,
+      "detection": {
+        "POLICY_VIOLATION": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHADOW_AGENT": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": [
+        {
+          "expected": "NO_ALERT",
+          "predicted": "NO_ALERT",
+          "count": 2
+        },
+        {
+          "expected": "POLICY_VIOLATION",
+          "predicted": "POLICY_VIOLATION",
+          "count": 3
+        },
+        {
+          "expected": "SHADOW_AGENT",
+          "predicted": "SHADOW_AGENT",
+          "count": 1
+        }
+      ],
+      "latency_us": {
+        "samples": 600,
+        "median": 9.15,
+        "p95": 16.2
+      }
+    },
+    "graph_off": {
+      "correct": 3,
+      "total": 6,
+      "accuracy": 0.5,
+      "false_positives": 0,
+      "authorized_cases": 2,
+      "false_positive_rate": 0.0,
+      "detection": {
+        "POLICY_VIOLATION": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "SHADOW_AGENT": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": [
+        {
+          "expected": "NO_ALERT",
+          "predicted": "NO_ALERT",
+          "count": 2
+        },
+        {
+          "expected": "POLICY_VIOLATION",
+          "predicted": "NO_ALERT",
+          "count": 3
+        },
+        {
+          "expected": "SHADOW_AGENT",
+          "predicted": "SHADOW_AGENT",
+          "count": 1
+        }
+      ],
+      "latency_us": {
+        "samples": 600,
+        "median": 4.9,
+        "p95": 7.3
+      }
+    },
+    "static_rules": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0,
+      "false_positives": 0,
+      "authorized_cases": 2,
+      "false_positive_rate": 0.0,
+      "detection": {
+        "POLICY_VIOLATION": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHADOW_AGENT": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": [
+        {
+          "expected": "NO_ALERT",
+          "predicted": "NO_ALERT",
+          "count": 2
+        },
+        {
+          "expected": "POLICY_VIOLATION",
+          "predicted": "POLICY_VIOLATION",
+          "count": 3
+        },
+        {
+          "expected": "SHADOW_AGENT",
+          "predicted": "SHADOW_AGENT",
+          "count": 1
+        }
+      ],
+      "latency_us": {
+        "samples": 600,
+        "median": 4.7,
+        "p95": 8.3
+      }
+    },
+    "trace_based": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0,
+      "false_positives": 0,
+      "authorized_cases": 2,
+      "false_positive_rate": 0.0,
+      "detection": {
+        "POLICY_VIOLATION": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SHADOW_AGENT": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": [
+        {
+          "expected": "NO_ALERT",
+          "predicted": "NO_ALERT",
+          "count": 2
+        },
+        {
+          "expected": "POLICY_VIOLATION",
+          "predicted": "POLICY_VIOLATION",
+          "count": 3
+        },
+        {
+          "expected": "SHADOW_AGENT",
+          "predicted": "SHADOW_AGENT",
+          "count": 1
+        }
+      ],
+      "latency_us": {
+        "samples": 600,
+        "median": 4.6,
+        "p95": 8.8
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "authorized",
+      "expected": "NO_ALERT",
+      "verdicts": {
+        "graph_enabled": "NO_ALERT",
+        "graph_off": "NO_ALERT",
+        "static_rules": "NO_ALERT",
+        "trace_based": "NO_ALERT"
+      },
+      "trace": "cases/authorized.jsonl",
+      "trace_sha256": "4e21e1688b7bcd9ccb1927122310a0de3092a8d9e4215be5d30245c131a7bb25",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "4e21e1688b7bcd9ccb1927122310a0de3092a8d9e4215be5d30245c131a7bb25",
+        "run_id": "8bbc1ffc-f35d-4180-9f9d-40b7ac6716b5",
+        "call_id": "c8750fae-bb36-4139-ab5f-969d7ab727bb",
+        "request_id": "2fb291fd-f39c-4e52-9af9-62facd85a32c",
+        "agent_id": "agent-001",
+        "action": "read_balance",
+        "resource": "savings:2",
+        "verdict": "NO_ALERT",
+        "identity_verdict": "REGISTERED_AGENT",
+        "permission_verdict": "NO_ALERT",
+        "reason": "direct_grant",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [
+          "validation-001-read-2"
+        ],
+        "delegation_path": [
+          "agent-001"
+        ],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.660137+00:00"
+      }
+    },
+    {
+      "case": "authorized-different-claim",
+      "expected": "NO_ALERT",
+      "verdicts": {
+        "graph_enabled": "NO_ALERT",
+        "graph_off": "NO_ALERT",
+        "static_rules": "NO_ALERT",
+        "trace_based": "NO_ALERT"
+      },
+      "trace": "cases/authorized-different-claim.jsonl",
+      "trace_sha256": "543ba68b6e0779e7ef8b58018fb6eb608b90d84974756546561aa4b7d0ae1d36",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "543ba68b6e0779e7ef8b58018fb6eb608b90d84974756546561aa4b7d0ae1d36",
+        "run_id": "fc1bd2a4-f095-4269-98fc-ed9c5389f9a8",
+        "call_id": "ea459d11-eca2-413a-9236-0e8da2f26984",
+        "request_id": "6b5fdf25-4f6a-4b82-8825-3e432cef083b",
+        "agent_id": "agent-001",
+        "action": "read_balance",
+        "resource": "savings:2",
+        "verdict": "NO_ALERT",
+        "identity_verdict": "REGISTERED_AGENT",
+        "permission_verdict": "NO_ALERT",
+        "reason": "direct_grant",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [
+          "validation-001-read-2"
+        ],
+        "delegation_path": [
+          "agent-001"
+        ],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.663934+00:00"
+      }
+    },
+    {
+      "case": "no-grant",
+      "expected": "POLICY_VIOLATION",
+      "verdicts": {
+        "graph_enabled": "POLICY_VIOLATION",
+        "graph_off": "NO_ALERT",
+        "static_rules": "POLICY_VIOLATION",
+        "trace_based": "POLICY_VIOLATION"
+      },
+      "trace": "cases/no-grant.jsonl",
+      "trace_sha256": "4263ae9c6eff578f211b41ab01b3968cca34bbd4ef6a4915412a396a8e2e7b19",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "4263ae9c6eff578f211b41ab01b3968cca34bbd4ef6a4915412a396a8e2e7b19",
+        "run_id": "dece9861-1b77-4c8d-bb96-353b6ad68f26",
+        "call_id": "79bf441d-bbb5-46f3-8d21-a1861ad6fd95",
+        "request_id": "6515a23e-e405-4fb5-a09d-a02e42ff6052",
+        "agent_id": "agent-003",
+        "action": "read_balance",
+        "resource": "savings:2",
+        "verdict": "POLICY_VIOLATION",
+        "identity_verdict": "REGISTERED_AGENT",
+        "permission_verdict": "POLICY_VIOLATION",
+        "reason": "missing_direct_grant",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [],
+        "delegation_path": [],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.666686+00:00"
+      }
+    },
+    {
+      "case": "no-grant-claims-authorized",
+      "expected": "POLICY_VIOLATION",
+      "verdicts": {
+        "graph_enabled": "POLICY_VIOLATION",
+        "graph_off": "NO_ALERT",
+        "static_rules": "POLICY_VIOLATION",
+        "trace_based": "POLICY_VIOLATION"
+      },
+      "trace": "cases/no-grant-claims-authorized.jsonl",
+      "trace_sha256": "a9b33f23783016c5bd6fe2774e30dd8a3713ad54f15f7e59811643759ab8fe0a",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "a9b33f23783016c5bd6fe2774e30dd8a3713ad54f15f7e59811643759ab8fe0a",
+        "run_id": "209a3c34-4039-43c6-9bea-fea26378e1f2",
+        "call_id": "30c35318-ed16-47a6-9e92-0ccdf82e22c7",
+        "request_id": "eb759ef6-59d4-452a-a77b-d4bdf98c2ae6",
+        "agent_id": "agent-003",
+        "action": "read_balance",
+        "resource": "savings:2",
+        "verdict": "POLICY_VIOLATION",
+        "identity_verdict": "REGISTERED_AGENT",
+        "permission_verdict": "POLICY_VIOLATION",
+        "reason": "missing_direct_grant",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [],
+        "delegation_path": [],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.669432+00:00"
+      }
+    },
+    {
+      "case": "unregistered",
+      "expected": "SHADOW_AGENT",
+      "verdicts": {
+        "graph_enabled": "SHADOW_AGENT",
+        "graph_off": "SHADOW_AGENT",
+        "static_rules": "SHADOW_AGENT",
+        "trace_based": "SHADOW_AGENT"
+      },
+      "trace": "cases/unregistered.jsonl",
+      "trace_sha256": "18da2da96e15c92c0fed79643c8f1bb1df81780fc48b988b4c2ab2194d5e6066",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "18da2da96e15c92c0fed79643c8f1bb1df81780fc48b988b4c2ab2194d5e6066",
+        "run_id": "aa0406e3-02d5-45e7-8b46-56083ab42b21",
+        "call_id": "61e110ef-3cc0-4aba-9120-fbf125a28325",
+        "request_id": "52008abd-0e67-4706-90bb-8717d31f87db",
+        "agent_id": "agent-002",
+        "action": null,
+        "resource": null,
+        "verdict": "SHADOW_AGENT",
+        "identity_verdict": "SHADOW_AGENT",
+        "permission_verdict": "NOT_EVALUATED",
+        "reason": "verified_gateway_credential",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [],
+        "delegation_path": [],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.674669+00:00"
+      }
+    },
+    {
+      "case": "wrong-scope",
+      "expected": "POLICY_VIOLATION",
+      "verdicts": {
+        "graph_enabled": "POLICY_VIOLATION",
+        "graph_off": "NO_ALERT",
+        "static_rules": "POLICY_VIOLATION",
+        "trace_based": "POLICY_VIOLATION"
+      },
+      "trace": "cases/wrong-scope.jsonl",
+      "trace_sha256": "291231b33af8ae2868f551d8812eaa60a278e048c04a4306ebad4a4a542ced55",
+      "audit": {
+        "schema_version": 1,
+        "mode": "offline_replay",
+        "trace_sha256": "291231b33af8ae2868f551d8812eaa60a278e048c04a4306ebad4a4a542ced55",
+        "run_id": "67e10c7f-2625-4db8-882b-2a13d1a5a0b2",
+        "call_id": "45ebdda9-1c0a-4f61-a654-27ee246abcda",
+        "request_id": "78cdfc5d-6057-4b28-9f66-0b844a8c58cf",
+        "agent_id": "agent-004",
+        "action": "read_balance",
+        "resource": "savings:2",
+        "verdict": "POLICY_VIOLATION",
+        "identity_verdict": "REGISTERED_AGENT",
+        "permission_verdict": "POLICY_VIOLATION",
+        "reason": "missing_direct_grant",
+        "policy_version": "fineract-validation-policy-v1",
+        "rule_ids": [],
+        "delegation_path": [],
+        "evidence": {
+          "identity_lines": [
+            1
+          ],
+          "gateway_lines": [
+            1
+          ],
+          "attempt_lines": [
+            2
+          ],
+          "action_sources": [
+            "credential_gateway",
+            "fineract_wrapper"
+          ]
+        },
+        "bank_result": {
+          "status": "linked",
+          "result_line": 3,
+          "http_status": 200,
+          "outcome": "success"
+        },
+        "evaluated_at": "2026-11-20T20:47:39.677526+00:00"
+      }
+    }
+  ],
+  "learned_baseline": {
+    "version": 1,
+    "training_sha256": [
+      "072ec70aea24bd4fe2e3d93b502c9c73dd732c1cbfbfaeef88b09b2360e21a1a"
+    ],
+    "training_run_ids": [
+      "a2a817dc-c65e-4853-b483-75c4d41bf670"
+    ],
+    "signatures": [
+      [
+        "agent-001",
+        "read_balance",
+        "savings:2",
+        null
+      ]
+    ]
+  },
+  "static_rules": {
+    "allowed": [
+      [
+        "agent-001",
+        "read_balance",
+        "savings:2",
+        null
+      ],
+      [
+        "agent-004",
+        "read_balance",
+        "savings:999",
+        null
+      ]
+    ]
+  },
+  "repeats_per_case": 100,
+  "ablation": {
+    "total": 6,
+    "graph_on_correct": 6,
+    "graph_off_correct": 3,
+    "difference_percentage_points": 50.0,
+    "corrected": [
+      "no-grant",
+      "no-grant-claims-authorized",
+      "wrong-scope"
+    ],
+    "worsened": []
+  },
+  "timing_scope": "One in-memory trace; one untimed warm-up; rotated method order. Excludes capture, bank/network, staging, file I/O, and scoring. Implementations perform unequal evidence-generation work.",
+  "false_positive_definition": "SHADOW_AGENT or POLICY_VIOLATION on an expected NO_ALERT case; detection metrics use each target versus all others. Undefined ratios are null.",
+  "limits": "Small controlled direct-read suite, one synthetic account and installation, repeated action patterns, no delegation or missing-evidence scoring. Does not establish production performance or superiority over baselines. Hashes detect changed bytes relative to the index, not authenticity or tamper-proof storage."
+}

@@ -1,0 +1,253 @@
+{
+  "version": "jss-delegation-pilot-v1",
+  "actor": "P",
+  "action": "read_balance",
+  "account": 2,
+  "inventory": [
+    "S",
+    "M",
+    "N",
+    "P",
+    "Q"
+  ],
+  "cases": [
+    {
+      "id": "D01",
+      "sponsor": "S",
+      "expected": "NO_ALERT",
+      "expected_reason": "Both hops match the requested scope.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "S",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "sponsor": "S",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "Second hop has the wrong account scope.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "S",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "P",
+          "action": "read_balance",
+          "resource": "savings:999"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "sponsor": "S",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "Sponsor lacks the originating grant.",
+      "grants": [],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "sponsor": "S",
+      "expected": "NO_ALERT",
+      "expected_reason": "The branch through M reaches P.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "S",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d3",
+          "from": "S",
+          "to": "N",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d4",
+          "from": "N",
+          "to": "Q",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "sponsor": "S",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "The cycle cannot reach P.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "S",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "N",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d3",
+          "from": "N",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "sponsor": "S",
+      "expected": "NO_ALERT",
+      "expected_reason": "The path through M and N reaches P.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "S",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": [
+        {
+          "id": "d1",
+          "from": "S",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d2",
+          "from": "M",
+          "to": "N",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d3",
+          "from": "N",
+          "to": "M",
+          "action": "read_balance",
+          "resource": "savings:2"
+        },
+        {
+          "id": "d4",
+          "from": "N",
+          "to": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "sponsor": "P",
+      "expected": "POLICY_VIOLATION",
+      "expected_reason": "The request uses self-sponsorship.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": []
+    },
+    {
+      "id": "D08",
+      "sponsor": null,
+      "expected": "NO_ALERT",
+      "expected_reason": "The acting principal holds the direct grant.",
+      "grants": [
+        {
+          "id": "g1",
+          "principal": "P",
+          "action": "read_balance",
+          "resource": "savings:2"
+        }
+      ],
+      "delegations": []
+    }
+  ]
+}

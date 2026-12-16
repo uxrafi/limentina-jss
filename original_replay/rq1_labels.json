@@ -1,0 +1,18 @@
+{
+  "direct-checking": "NO_ALERT",
+  "direct-savings": "NO_ALERT",
+  "multi-scope": "NO_ALERT",
+  "verified-over-claim": "NO_ALERT",
+  "shadow-alpha": "SHADOW_AGENT",
+  "shadow-beta": "SHADOW_AGENT",
+  "shadow-claimed-known": "SHADOW_AGENT",
+  "shadow-claimed-denied": "SHADOW_AGENT",
+  "wrong-scope": "POLICY_VIOLATION",
+  "reverse-scope": "POLICY_VIOLATION",
+  "no-grant": "POLICY_VIOLATION",
+  "denied-claims-authorized": "POLICY_VIOLATION",
+  "missing-known": "UNKNOWN_IDENTITY",
+  "missing-shadow": "UNKNOWN_IDENTITY",
+  "missing-denied": "UNKNOWN_IDENTITY",
+  "missing-other-scope": "UNKNOWN_IDENTITY"
+}

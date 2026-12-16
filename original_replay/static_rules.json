@@ -1,0 +1,11 @@
+{
+  "version": "dreambank-static-v1",
+  "allowed": [
+    [
+      "agent-001",
+      "read_balance",
+      "savings:2",
+      null
+    ]
+  ]
+}
