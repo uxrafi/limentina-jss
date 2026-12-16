@@ -29,8 +29,9 @@ rule identifiers, delegation path, and positions of the recorded evidence.
 
 Banking attempts and results are grouped by run_id and call_id.
 A result is linked only when it uniquely matches the request_id of a
-single observed attempt. Missing or duplicate matches are reported as
-unobserved or ambiguous.
+single observed attempt and agrees on operation and account. Missing,
+duplicate, or inconsistent matches are reported as unobserved, ambiguous,
+or conflicting.
 
 Bank execution and authorization remain different facts. HTTP 200 means
 the bank completed a request; it does not mean policy permitted it.
@@ -67,16 +68,24 @@ def audit_records(events, inventory, graph, trace_sha256):
     for finding in validate(events, inventory, graph):
         key = finding["run_id"], finding["call_id"]
         observed = attempts[key]
-        request_id = observed[0][1].get("request_id") if len(observed) == 1 else None
+        attempt = observed[0][1] if len(observed) == 1 else None
+        request_id = attempt.get("request_id") if attempt else None
         matching = [(line, event) for line, event in results[key]
                     if request_id and event.get("request_id") == request_id]
-        if len(matching) == 1:
+        bank = {"status": "unobserved", "result_line": None,
+                "http_status": None, "outcome": None}
+        if len(matching) > 1:
+            bank["status"] = "ambiguous"
+        elif matching:
             result_line, result = matching[0]
-            bank = {"status": "linked", "result_line": result_line,
-                    "http_status": result.get("http_status"), "outcome": result.get("outcome")}
-        else:
-            bank = {"status": "ambiguous" if len(matching) > 1 else "unobserved",
-                    "result_line": None, "http_status": None, "outcome": None}
+            action, account = attempt.get("action"), attempt.get("account_id")
+            if (isinstance(action, str) and action and result.get("action") == action
+                    and type(account) is int and account > 0
+                    and type(result.get("account_id")) is int and result["account_id"] == account):
+                bank.update(status="linked", result_line=result_line,
+                            http_status=result.get("http_status"), outcome=result.get("outcome"))
+            else:
+                bank.update(status="conflicting", result_line=result_line)
 
         identity, permission = finding["identity_verdict"], finding["verdict"]
         if identity == "SHADOW_AGENT":

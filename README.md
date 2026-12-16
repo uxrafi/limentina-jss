@@ -33,6 +33,22 @@ PYTHONPATH="$PWD/runtime" python experiments/evaluate_fineract_record_loss.py "$
 
 Compare the new verdicts and authorization evidence with the archived reports. Latency depends on the execution environment.
 
+## Check outcome links
+
+A result must match the attempt's request identifier, operation, and account
+before its outcome is attached to the attempt. Conflicting records retain
+their line reference and omit the HTTP status and outcome from the audit record.
+
+```sh
+PYTHONPATH="$PWD/runtime" python -m unittest discover -s tests -v
+PYTHONPATH="$PWD/runtime" python experiments/evaluate_matched_audit.py --output "$output/matched_audit.json"
+```
+
+The matched comparison uses controlled telemetry perturbations and the existing
+SQLite evaluator. The original replication snapshot remains available at
+`fb69ca1cfa4dd77eb237648181d5c1d45ac9c683`. The files under
+`original_replay/` preserve the archived implementation.
+
 ## Source provenance
 
 - `runtime/` contains the required modules from commit `b9ead2d133ac3e07d99a7e3d87804482474e4e61` used to verify the paper-specific studies.
